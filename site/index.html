@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Design & Motion Dictionary · Poster Grammar</title>
+<meta name="description" content="A free A–Z dictionary of 1,263 graphic, motion, UI/UX and print design terms, with live examples and prompt phrases for AI tools.">
+<link rel="canonical" href="https://postergrammar.com/dictionary">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://postergrammar.com/dictionary">
+<meta property="og:title" content="The Design & Motion Dictionary · Poster Grammar">
+<meta property="og:description" content="1,263 graphic, motion, UI/UX and print design words, each with a live example and a phrase to paste into your AI prompt.">
+<meta property="og:image" content="https://postergrammar.com/web/suite/vocabulary/og.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="brand.css">
+<link rel="stylesheet" href="light.css">
+<link rel="stylesheet" href="vocab.css?v=30">
+</head>
+<body>
+<header class="top">
+  <a href="https://postergrammar.com/tools">← Tools</a><b>Dictionary</b><span class="grow"></span>
+  <a class="btn sm" href="../data/vocabulary.json" download>Download JSON</a>
+</header>
+<section class="hero">
+  <p class="kicker">The free, open dictionary · <span id="total">1,263</span> words</p>
+  <h1>The Design &amp; Motion Dictionary<span class="dot">.</span></h1>
+  <p class="sub">Know the name. Get the design.</p>
+  <p class="lede">Look up the right word for what you see in graphic, motion, UI/UX and print design, then use it in your AI prompt.</p>
+  <label class="search"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>
+    <input id="q" type="search" placeholder="Look up a word, e.g. kerning, bounce, frosted glass" aria-label="Look up a word" autocomplete="off"><kbd>/</kbd></label>
+</section>
+<nav class="az" id="az" aria-label="Browse A to Z"></nav>
+<div class="tools2">
+  <select id="disc" aria-label="Discipline"></select>
+  <select id="cats" aria-label="Topic"></select>
+  <select id="sort" aria-label="Sort"><option value="az">A → Z</option><option value="za">Z → A</option><option value="disc">By discipline</option></select>
+  <label class="hint ex"><input type="checkbox" id="demoOnly"> With visuals only</label><span class="grow"></span><span id="count" class="hint"></span><div class="view" role="group" aria-label="View"><button id="vCards" class="on">Visual</button><button id="vList">List</button></div>
+</div>
+<main class="dict">
+  <section class="words" id="words" aria-label="Words"></section>
+  <article class="entry" id="entry" aria-live="polite">
+    <button class="x" id="dClose" aria-label="Close entry">×</button>
+    <div id="dHead"></div>
+    <p class="def" id="dDef"></p>
+    <p class="hint" id="dEx"></p>
+    <figure class="photo" id="dPhoto" hidden></figure>
+    <div class="dDemo demo" id="dDemo"></div>
+    <div class="phrase"><span>Say it in a prompt</span><code id="dPrompt"></code></div>
+    <div class="row"><button class="btn dark sm" id="dCopyP">Copy phrase</button><button class="btn sm" id="dCopyT">Copy word</button><button class="btn sm" id="dAdd">+ Add to prompt</button></div>
+    <button class="agent" id="dAgent" aria-expanded="false">Use this in your agent <span>→</span></button>
+    <div class="agent-go" id="dAgentGo" hidden>
+      <a href="https://postergrammar.com/mcp"><b>Connect with MCP</b><span>Use the dictionary inside Claude, ChatGPT or any agent.</span></a>
+      <a href="https://postergrammar.com/login?next=%2Fedit"><b>Open the Canvas editor</b><span>Sign in and design with the Poster Grammar agent.</span></a>
+    </div>
+    <h3>See also</h3><div class="rel" id="dRel"></div>
+  </article>
+</main>
+<p class="empty" id="empty" hidden>No words match. Try a simpler word, or pick another letter.</p>
+
+<div class="tray" id="tray" hidden>
+  <div class="tray-in"><b>Your prompt</b><p id="trayText"></p>
+  <div class="row"><button class="btn dark sm" id="trayCopy">Copy prompt</button><button class="btn sm" id="trayClear">Clear</button></div></div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<footer class="foot">Open data: <a href="../data/vocabulary.json" download>vocabulary.json</a> · CC BY 4.0 · Poster Grammar</footer>
+<script src="vocabulary.js?v=30"></script>
+<script src="art.js?v=30"></script>
+<script src="vocab.js?v=30"></script>
+</body>
+</html>

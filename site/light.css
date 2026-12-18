@@ -1,0 +1,57 @@
+/* Shared look for the Light tools (Relight, Shadows & Light, Light Filters). */
+:root { --ink: #0a0a0a; --dim: #6b6b6b; --line: #e7e7e5; --line2: #d6d6d3; --soft: #f5f5f3; }
+* { box-sizing: border-box; }
+html, body { margin: 0; background: #fff; color: var(--ink); font: 15px/1.5 Outfit, system-ui, -apple-system, "Segoe UI", sans-serif; }
+button, input, select { font: inherit; color: inherit; }
+button { background: none; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+.top { display: flex; align-items: center; gap: 10px; min-height: 60px; padding: 8px 20px; border-bottom: 1px solid var(--line); position: sticky; top: 0; background: rgba(255,255,255,.96); z-index: 5; }
+.top a { color: var(--dim); text-decoration: none; font-size: 14px; white-space: nowrap; }
+.top b { font-size: 16px; font-weight: 600; white-space: nowrap; }
+.grow { flex: 1; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 6px; height: 36px; padding: 0 13px; border-radius: 999px; font-size: 14px; font-weight: 500; border: 1px solid var(--line2); background: #fff; white-space: nowrap; text-decoration: none; }
+.btn:hover { background: var(--soft); }
+.btn.dark { background: var(--ink); color: #fff; border-color: var(--ink); }
+.btn.sm { height: 30px; padding: 0 10px; font-size: 13px; }
+.btn:disabled { opacity: .45; cursor: default; }
+select { height: 36px; border: 1px solid var(--line2); border-radius: 10px; padding: 0 8px; background: #fff; }
+main { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; max-width: 1440px; margin: 0 auto; padding: 16px 20px; align-items: start; }
+.stage { position: sticky; top: 76px; display: grid; gap: 8px; justify-items: center; }
+.stage .wrap { position: relative; width: 100%; display: grid; place-items: center; border-radius: 14px; padding: 14px; min-height: 320px; background: repeating-conic-gradient(#eee 0 25%, #fff 0 50%) 0 0 / 20px 20px; }
+.stage canvas.view { max-width: 100%; max-height: 74vh; display: block; box-shadow: 0 2px 18px rgba(0,0,0,.12); touch-action: none; }
+.busy { position: absolute; inset: 14px; display: grid; place-items: center; background: rgba(255,255,255,.82); border-radius: 10px; font-size: 14px; text-align: center; padding: 20px; }
+.drop { display: grid; gap: 10px; place-items: center; text-align: center; padding: 40px 20px; }
+.drop p { margin: 0; color: var(--dim); }
+.row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.hint { font-size: 13px; color: var(--dim); margin: 0; }
+.side { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.side h3 { margin: 4px 0 0; font-size: 13px; font-weight: 600; text-transform: uppercase; letter-spacing: .04em; color: var(--dim); }
+label.f { display: grid; grid-template-columns: 96px 1fr 44px; gap: 8px; align-items: center; font-size: 13px; color: var(--dim); }
+label.f output { text-align: right; color: var(--ink); font-variant-numeric: tabular-nums; }
+input[type=range] { width: 100%; accent-color: var(--ink); }
+input[type=color] { width: 36px; height: 32px; border: 1px solid var(--line2); border-radius: 8px; padding: 2px; background: #fff; }
+.pills { display: flex; flex-wrap: wrap; gap: 4px; }
+.pills button { height: 30px; padding: 0 10px; border-radius: 999px; font-size: 13px; border: 1px solid var(--line); background: #fff; }
+.pills button.on { background: var(--ink); color: #fff; border-color: var(--ink); }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.cards button { border: 1px solid var(--line); border-radius: 12px; overflow: hidden; background: #fff; padding: 0; text-align: left; }
+.cards button:hover, .cards button.on { border-color: var(--ink); box-shadow: 0 0 0 1px var(--ink); }
+.cards img, .cards i { width: 100%; aspect-ratio: 1; display: block; object-fit: cover; background: var(--soft); }
+.cards span { display: block; font-size: 12px; padding: 4px 8px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.layer { border: 1px solid var(--line); border-radius: 12px; padding: 10px; display: grid; gap: 8px; }
+.layer.on { border-color: var(--ink); }
+.layer header { display: flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+@media (max-width: 920px) { main { grid-template-columns: minmax(0, 1fr); padding: 10px; } .stage { position: static; } .stage canvas.view { max-height: 56vh; } .top .hide-s { display: none; } }
+@media (max-width: 520px) { .top { gap: 6px; padding: 8px 10px; } .top a { font-size: 13px; } }
+/* tool pages: settings and preview sit in their own bordered panels, sections split by a line */
+main { gap: 24px; padding: 24px; }
+.side { border: 1px solid var(--line); border-radius: 16px; padding: 20px; background: var(--panel, #fff); align-self: start; }
+.side h3:not(:first-child) { border-top: 1px solid var(--line); padding-top: 16px; margin-top: 4px; }
+.stage .wrap { border: 1px solid var(--line); }
+@media (max-width: 920px) { main { padding: 16px; gap: 16px; } .side { padding: 16px; } }
+
+/* dot-matrix loader: a 5x5 grid of dots with a light wave running through it, on every busy state */
+.busy::before { content: ""; display: block; width: 22px; height: 22px; margin: 0 auto 0; flex: none; background: radial-gradient(circle, currentColor 1.6px, transparent 1.9px) 0 0 / 4.4px 4.4px;
+  -webkit-mask: linear-gradient(135deg, rgba(0,0,0,.18) 35%, #000 50%, rgba(0,0,0,.18) 65%) 0 0 / 300% 300%; mask: linear-gradient(135deg, rgba(0,0,0,.18) 35%, #000 50%, rgba(0,0,0,.18) 65%) 0 0 / 300% 300%; animation: dotm 1.2s linear infinite; }
+@keyframes dotm { from { -webkit-mask-position: 100% 100%; mask-position: 100% 100%; } to { -webkit-mask-position: 0 0; mask-position: 0 0; } }
+@media (prefers-reduced-motion: reduce) { .busy::before { animation-duration: 3s; } }
