@@ -523,3 +523,35 @@ function setView(v) {
 $('vCards').onclick = () => setView('cards'); $('vList').onclick = () => setView('list');
 $('demoOnly').onchange = () => render();
 setView(localStorage.getItem('pgVocabView') || 'cards');
+/* Swipe mode: one word per card over the current filtered list; drag, arrows, keys */
+let deck = [], di = 0;
+function card(r, cls) {
+  return `<article class="dk-card ${cls}" data-id="${r.id}"><div class="dk-demo demo">${r._demo || `<b class="dk-big">${esc(r.term)}</b>`}</div><div class="dk-body"><p class="crumb">${esc(r.discipline)} · ${esc(r.category)}</p><h2>${esc(r.term)}</h2><p class="dk-def">${esc(r.definition)}</p><p class="dk-say"><span>Say it in a prompt</span>${esc(phrase(r))}</p><div class="dk-act"><button class="btn sm dark" data-a="copy">Copy phrase</button><button class="btn sm" data-a="open">Full entry</button></div></div></article>`;
+}
+function dkShow(dir) {
+  di = (di + deck.length) % deck.length;
+  const r = deck[di];
+  $('dkStage').innerHTML = (deck.length > 1 ? card(deck[(di + 1) % deck.length], 'under') : '') + card(r, 'top' + (dir ? ' in-' + dir : ''));
+  $('dkN').textContent = `${(di + 1).toLocaleString()} / ${deck.length.toLocaleString()}`;
+  curId = r.id; history.replaceState(null, '', '#' + r.id);
+}
+function openDeck() {
+  deck = list(); if (!deck.length) return;
+  di = Math.max(0, deck.findIndex(r => r.id === curId));
+  $('deck').hidden = false; document.body.style.overflow = 'hidden'; dkShow(); $('dkNext').focus();
+}
+function closeDeck() { $('deck').hidden = true; document.body.style.overflow = ''; }
+const dkGo = d => { di += d; dkShow(d > 0 ? 'r' : 'l'); };
+$('vSwipe').onclick = openDeck;
+$('dkX').onclick = closeDeck;
+$('dkPrev').onclick = () => dkGo(-1); $('dkNext').onclick = () => dkGo(1);
+$('dkStage').onclick = e => { const b = e.target.closest('[data-a]'); if (!b) return; const r = deck[di];
+  if (b.dataset.a === 'copy') copy(phrase(r), 'Phrase copied'); else { closeDeck(); open(r); } };
+addEventListener('keydown', e => { if ($('deck').hidden) return;
+  if (e.key === 'ArrowRight') dkGo(1); else if (e.key === 'ArrowLeft') dkGo(-1); else if (e.key === 'Escape') { e.stopImmediatePropagation(); closeDeck(); } }, true);
+{ let x0 = null, el = null;
+  $('dkStage').addEventListener('pointerdown', e => { if (e.target.closest('button')) return; el = $('dkStage').querySelector('.top'); x0 = e.clientX; el.setPointerCapture(e.pointerId); el.style.transition = 'none'; });
+  $('dkStage').addEventListener('pointermove', e => { if (x0 === null) return; const dx = e.clientX - x0; el.style.transform = `translateX(${dx}px) rotate(${dx / 25}deg)`; });
+  const end = e => { if (x0 === null) return; const dx = e.clientX - x0; x0 = null; el.style.transition = '';
+    if (Math.abs(dx) > 80) { el.style.transform = `translateX(${dx > 0 ? 120 : -120}vw) rotate(${dx / 10}deg)`; setTimeout(() => dkGo(dx > 0 ? -1 : 1), 160); } else el.style.transform = ''; };
+  $('dkStage').addEventListener('pointerup', end); $('dkStage').addEventListener('pointercancel', end); }

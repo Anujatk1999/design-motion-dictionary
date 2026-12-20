@@ -25,7 +25,7 @@ It exists so people, agents and image/video models use the same words: "make it 
 SKILL.md              Agent skill: how an agent finds and uses terms
 data/vocabulary.json  The dictionary (open data, CC BY 4.0)
 scripts/lookup.py     Search from the command line (Python 3.8+, no installs)
-site/                 The web page: search, filters, A–Z, live code-drawn examples
+site/                 The web page: search, filters, A–Z, swipe cards, live code-drawn examples
 ```
 
 ## Use it with your agent

@@ -15,12 +15,12 @@
 <link rel="preload" href="fonts/Outfit-Variable.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="brand.css">
 <link rel="stylesheet" href="light.css">
-<link rel="stylesheet" href="vocab.css?v=30">
+<link rel="stylesheet" href="vocab.css?v=37">
 </head>
 <body>
 <header class="top">
   <a href="https://postergrammar.com/tools">← Tools</a><b>Dictionary</b><span class="grow"></span>
-  <a class="btn sm" href="../data/vocabulary.json" download>Download JSON</a>
+  <a class="btn sm" href="vocabulary.json" download>Download JSON</a>
 </header>
 <section class="hero">
   <p class="kicker">The free, open dictionary · <span id="total">1,263</span> words</p>
@@ -35,7 +35,7 @@
   <select id="disc" aria-label="Discipline"></select>
   <select id="cats" aria-label="Topic"></select>
   <select id="sort" aria-label="Sort"><option value="az">A → Z</option><option value="za">Z → A</option><option value="disc">By discipline</option></select>
-  <label class="hint ex"><input type="checkbox" id="demoOnly"> With visuals only</label><span class="grow"></span><span id="count" class="hint"></span><div class="view" role="group" aria-label="View"><button id="vCards" class="on">Visual</button><button id="vList">List</button></div>
+  <label class="hint ex"><input type="checkbox" id="demoOnly"> With visuals only</label><span class="grow"></span><span id="count" class="hint"></span><div class="view" role="group" aria-label="View"><button id="vCards" class="on">Visual</button><button id="vList">List</button><button id="vSwipe">Swipe</button></div>
 </div>
 <main class="dict">
   <section class="words" id="words" aria-label="Words"></section>
@@ -63,9 +63,10 @@
   <div class="row"><button class="btn dark sm" id="trayCopy">Copy prompt</button><button class="btn sm" id="trayClear">Clear</button></div></div>
 </div>
 <div class="toast" id="toast" role="status"></div>
-<footer class="foot">Open data: <a href="../data/vocabulary.json" download>vocabulary.json</a> · CC BY 4.0 · Poster Grammar</footer>
-<script src="vocabulary.js?v=30"></script>
-<script src="art.js?v=30"></script>
-<script src="vocab.js?v=30"></script>
+<div id="deck" class="deck" hidden role="dialog" aria-modal="true" aria-label="Swipe through words"><div class="dk-top"><span id="dkN" class="hint"></span><button id="dkX" class="x" aria-label="Close">×</button></div><div id="dkStage" class="dk-stage"></div><div class="dk-nav"><button id="dkPrev" class="btn" aria-label="Previous word">←</button><span class="hint">Swipe, drag or use arrow keys</span><button id="dkNext" class="btn" aria-label="Next word">→</button></div></div>
+<footer class="foot">Open data: <a href="vocabulary.json" download>vocabulary.json</a> · CC BY 4.0 · Poster Grammar</footer>
+<script src="vocabulary.js?v=37"></script>
+<script src="art.js?v=37"></script>
+<script src="vocab.js?v=37"></script>
 </body>
 </html>

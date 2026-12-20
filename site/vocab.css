@@ -175,3 +175,26 @@ html.pgv-cards .th.ph { height: 170px; }
 @keyframes pgv-blink { 50% { opacity: 0; } }
 @keyframes pgv-grow { from { transform: scale(.6); } to { transform: scale(1); } }
 @keyframes pgv-slide { from { transform: translate(0,0); } to { transform: translate(var(--dx), var(--dy)); } }
+/* Swipe mode */
+.deck { position: fixed; inset: 0; z-index: 60; background: rgba(250,250,248,.97); display: flex; flex-direction: column; align-items: center; padding: 16px; gap: 14px; }
+.deck[hidden] { display: none; }
+.dk-top { width: min(440px, 100%); display: flex; justify-content: space-between; align-items: center; }
+.dk-stage { position: relative; width: min(440px, 100%); flex: 1; max-height: 640px; touch-action: pan-y; user-select: none; }
+.dk-card { position: absolute; inset: 0; display: flex; flex-direction: column; background: #fff; border: 1px solid var(--line); border-radius: 18px; overflow: hidden; box-shadow: 0 10px 30px rgba(0,0,0,.08); transition: transform .2s ease; cursor: grab; }
+.dk-card.under { transform: scale(.95) translateY(12px); filter: brightness(.97); pointer-events: none; }
+.dk-card.in-r { animation: dkInR .22s ease; } .dk-card.in-l { animation: dkInL .22s ease; }
+@keyframes dkInR { from { transform: translateX(40px); } } @keyframes dkInL { from { transform: translateX(-40px); } }
+.dk-demo { width: 100%; align-self: stretch; position: relative; flex: 1 1 0; min-height: 90px; background: var(--soft); display: grid; place-items: center; overflow: hidden; }
+.dk-demo > .d { width: 100%; height: 100%; }
+.dk-big { font: 800 34px/1.1 Outfit, sans-serif; padding: 20px; text-align: center; }
+.dk-body { flex: none; align-items: stretch; text-align: left; padding: 18px 20px 20px; display: flex; flex-direction: column; gap: 8px; }
+.deck .dk-body h2 { margin: 0; text-transform: none !important; letter-spacing: 0; font: 800 28px/1.1 Outfit, sans-serif; }
+.dk-def { margin: 0; font-size: 16px; line-height: 1.45; }
+.dk-say { margin: 0; background: var(--soft); border-radius: 10px; padding: 8px 12px; font-weight: 600; }
+.dk-say span { display: block; font-size: 11px; letter-spacing: .08em; text-transform: uppercase; color: var(--dim); font-weight: 500; }
+.dk-act { display: flex; gap: 8px; }
+.dk-nav { width: min(440px, 100%); display: flex; justify-content: space-between; align-items: center; }
+.dk-nav .btn { width: 52px; height: 44px; font-size: 20px; }
+@media (max-width: 600px) { .dk-nav .hint { display: none; } }
+@media (prefers-reduced-motion: reduce) { .dk-card { transition: none; animation: none !important; } }
+.deck .x { width: 36px; height: 36px; border-radius: 50%; background: var(--soft); font-size: 22px; }
